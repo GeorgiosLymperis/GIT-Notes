@@ -1,0 +1,108 @@
+\chapter{Best Practices}
+
+Using Git effectively involves not only understanding commands but also
+following conventions that improve collaboration, readability, and project
+maintenance. The following practices help maintain a clean and understandable
+repository history.
+
+\section{Writing Good Commit Messages}
+
+A commit message should clearly describe the purpose of the change. Good commit
+messages improve the readability of the project history and help other
+developers understand why a change was made.
+
+A common structure for commit messages is:
+
+\begin{itemize}
+\item A short summary line describing the change
+\item An optional detailed explanation
+\end{itemize}
+
+Example:
+
+\begin{lstlisting}[language=bash]
+git commit -m "Add user authentication feature"
+\end{lstlisting}
+
+For larger changes, it is useful to include more detailed descriptions:
+
+\begin{lstlisting}[language=bash]
+git commit
+\end{lstlisting}
+
+This command opens the configured text editor where a more detailed commit
+message can be written.
+
+Guidelines for good commit messages:
+
+\begin{itemize}
+\item Use clear and descriptive language
+\item Keep the first line concise
+\item Explain \textit{why} the change was made when necessary
+\item Avoid vague messages such as ``update'' or ``fix''
+\end{itemize}
+
+\section{Branch Naming Conventions}
+
+Consistent branch naming makes it easier to understand the purpose of each
+branch and organize development work.
+
+Common naming conventions include:
+
+\begin{itemize}
+\item \texttt{feature/} for new features
+\item \texttt{bugfix/} for fixing bugs
+\item \texttt{hotfix/} for urgent fixes in production
+\item \texttt{release/} for preparing new releases
+\end{itemize}
+
+Example:
+
+\begin{lstlisting}[language=bash]
+git switch -c feature/login-system
+\end{lstlisting}
+
+Using structured branch names helps teams identify the purpose of branches
+quickly.
+
+\section{Small and Frequent Commits}
+
+Commits should represent small, logical units of work. Making frequent commits
+improves traceability and simplifies debugging.
+
+Benefits of small commits include:
+
+\begin{itemize}
+\item easier code review
+\item clearer project history
+\item simpler rollback when errors occur
+\end{itemize}
+
+Instead of committing large sets of unrelated changes, it is better to commit
+incrementally as work progresses.
+
+\section{Avoiding Common Git Mistakes}
+
+Several common mistakes can lead to confusion or repository problems. Following
+basic guidelines can prevent these issues.
+
+\begin{itemize}
+\item Do not commit sensitive information such as passwords or API keys.
+\item Avoid committing generated or temporary files.
+\item Pull changes from the remote repository before pushing new commits.
+\item Use meaningful commit messages.
+\item Review changes before committing using \texttt{git status} or
+\texttt{git diff}.
+\end{itemize}
+
+Example:
+
+\begin{lstlisting}[language=bash]
+git status
+git diff
+\end{lstlisting}
+
+These commands help verify modifications before they are committed.
+
+Following these practices helps maintain a clean repository history and
+improves collaboration among developers.

@@ -1,0 +1,124 @@
+\chapter{Undoing Changes and Fixing Mistakes}
+
+During development, it is common to make mistakes or change decisions about
+previous modifications. Git provides several commands that allow developers to
+correct commits, unstage files, revert changes, and temporarily save unfinished
+work.
+
+\section{Modifying the Last Commit}
+
+If the most recent commit contains a mistake—such as an incorrect commit
+message or a missing file—it can be modified using the
+\texttt{git commit --amend} command.
+
+This command replaces the most recent commit with a new one.
+
+\begin{lstlisting}[language=bash]
+git commit --amend
+\end{lstlisting}
+
+Git will open the configured text editor, allowing the commit message to be
+edited.
+
+It is also possible to amend a commit after adding additional changes.
+
+\begin{lstlisting}[language=bash]
+git add missing_file.txt
+git commit --amend
+\end{lstlisting}
+
+This replaces the previous commit with an updated version that includes the
+newly staged changes.
+
+Amending commits should be used carefully when working with shared
+repositories, because rewriting commit history can affect other collaborators.
+
+\section{Unstaging Files}
+
+Sometimes files are accidentally added to the staging area. The
+\texttt{git reset} command can remove files from the staging area without
+deleting the modifications in the working directory.
+
+\begin{lstlisting}[language=bash]
+git reset HEAD file.txt
+\end{lstlisting}
+
+After running this command, the file will return to the working directory
+state but will no longer be staged for commit.
+
+To unstage all staged files:
+
+\begin{lstlisting}[language=bash]
+git reset HEAD
+\end{lstlisting}
+
+This operation does not modify the actual file contents; it only changes the
+state of the staging area.
+
+If we want to undo changes to a file in the repository
+\begin{lstlisting}
+git checkout -- filename
+\end{lstlisting}
+This will lose all changes to the unstaged file forever. If we want to undo changes to all unstaged files in the current directory
+\begin{lstlisting}
+git checkout .
+\end{lstlisting}
+\section{Reverting Commits}
+
+If a commit has already been recorded in the repository history and must be
+undone, the \texttt{git revert} command can be used.
+
+Instead of deleting the commit, Git creates a new commit that reverses the
+changes introduced by the selected commit.
+
+\begin{lstlisting}[language=bash]
+git revert <commit-hash>
+\end{lstlisting}
+
+The new commit contains the opposite modifications, effectively undoing the
+previous changes while preserving the project history. If you've already pushed your code to GitHub or GitLab, using git reset to delete a commit will break everyone else's history. git revert just adds a new commit to the top of the pile, so everyone stays in sync.
+
+This method is safe for collaborative environments because it does not rewrite
+existing history.
+
+If we want to find the commit hash, we use
+\begin{lstlisting}
+git log -n <filename>
+\end{lstlisting}
+which gives the log of n last commits for filename.
+\section{Temporary Work Storage}
+
+During development, it is sometimes necessary to switch branches or pull new
+changes while having unfinished work in the working directory.
+
+Git provides the \texttt{git stash} command to temporarily store these
+modifications.
+
+\begin{lstlisting}[language=bash]
+git stash
+\end{lstlisting}
+
+This command saves the current changes and restores the working directory to
+the last committed state.
+
+Stored changes can later be reapplied.
+
+\begin{lstlisting}[language=bash]
+git stash apply
+\end{lstlisting}
+
+To list all stored stashes:
+
+\begin{lstlisting}[language=bash]
+git stash list
+\end{lstlisting}
+
+To remove the most recent stash after applying it:
+
+\begin{lstlisting}[language=bash]
+git stash pop
+\end{lstlisting}
+
+The stash mechanism allows developers to temporarily pause work, switch
+contexts, and return to unfinished changes later without committing them.
+

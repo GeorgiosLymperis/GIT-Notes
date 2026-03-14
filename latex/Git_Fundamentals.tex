@@ -1,0 +1,163 @@
+\chapter{Git Fundamentals}
+\section{Key Concepts}
+
+Understanding Git requires familiarity with several fundamental concepts. These elements form the core of how Git manages project history and tracks changes.
+
+\subsection{Repository}
+
+A \textbf{repository} (often called a \textit{repo}) is the central storage location for a project managed by Git. It contains all project files as well as the complete history of changes made to those files.
+
+A repository also stores metadata used by Git, including commits, branches, configuration settings, and references to previous states of the project. This information is located inside the hidden \texttt{.git} directory that Git creates when a repository is initialized.
+
+Repositories can exist locally on a developer's machine or remotely on hosting platforms such as GitHub, GitLab, or Bitbucket.
+
+\begin{lstlisting}[language=bash]
+# initialize a new repository
+git init
+\end{lstlisting}
+
+After running this command, Git creates a \texttt{.git} directory that contains the internal database of the repository.
+
+\subsection{Commit}
+
+A \textbf{commit} represents a snapshot of the project at a specific moment in time. Each commit records the changes made to files and includes metadata such as:
+
+\begin{itemize}
+\item the author of the change
+\item the date and time
+\item a commit message describing the modification
+\end{itemize}
+
+Commits form a chronological history of the project. Git identifies each commit using a unique cryptographic hash.
+
+\begin{lstlisting}[language=bash]
+# create a commit
+git commit -m "Add README file"
+\end{lstlisting}
+
+This command records the current staged changes into the repository history.
+
+\subsection{Branch}
+
+A \textbf{branch} is an independent line of development within a repository. Branches allow developers to work on new features or experiments without affecting the main project history.
+
+The default branch in many repositories is called \texttt{main} (or historically \texttt{master}). Developers typically create new branches to develop features and later merge them back into the main branch.
+
+\begin{lstlisting}[language=bash]
+# create a new branch
+git branch feature-login
+
+# switch to the branch
+git switch feature-login
+\end{lstlisting}
+
+Branches are lightweight in Git and can be created or removed quickly.
+
+\subsection{Working Directory}
+
+The \textbf{working directory} is the current folder on your computer that contains the project files. It represents the version of the project that you are actively editing.
+
+When files are modified in the working directory, Git detects the changes but does not automatically include them in the next commit. Changes must first be staged.
+
+In other words, the working directory is where developers write and modify code before preparing those changes for version control.
+
+\subsection{Staging Area}
+
+The \textbf{staging area} (also called the \textit{index}) is an intermediate space between the working directory and the repository history.
+
+Before creating a commit, developers select which changes should be included. These selected changes are placed in the staging area.
+
+This mechanism allows precise control over commits, making it possible to include only specific modifications rather than all changes in the working directory.
+
+\begin{lstlisting}[language=bash]
+# add a file to the staging area
+git add README.md
+\end{lstlisting}
+
+After staging changes, they can be recorded in the repository with the \texttt{git commit} command.
+
+Together, the \textbf{working directory}, \textbf{staging area}, and \textbf{repository} form the fundamental workflow structure used by Git to track and manage project history.
+
+\section{The Git Data Model}
+
+Git internally stores project history using a content-addressable data model. Instead of recording file differences directly, Git stores objects that represent snapshots of the repository state.
+
+Each object in Git is identified by a cryptographic hash computed from its contents. This design ensures that objects are immutable: if the content changes, the hash changes as well.
+
+Git uses several fundamental object types:
+
+\begin{itemize}
+\item \textbf{Blob objects} store the contents of files.
+\item \textbf{Tree objects} represent directories and organize blobs and other trees.
+\item \textbf{Commit objects} record snapshots of the repository and reference a tree object.
+\item \textbf{Tag objects} provide named references to specific commits.
+\end{itemize}
+
+A \textbf{commit} connects these components. It contains:
+
+\begin{itemize}
+\item a reference to a tree object representing the project state
+\item a reference to one or more parent commits
+\item author and committer information
+\item a commit message
+\end{itemize}
+
+This structure forms a directed history of commits. Each commit points to its parent, allowing Git to reconstruct the entire history of the repository.
+
+Branches are implemented as simple pointers to commits. When a new commit is created, the branch pointer moves forward to reference that commit.
+
+Git's object model enables efficient storage, integrity verification, and fast retrieval of repository states.
+
+\begin{lstlisting}[language=bash]
+# view the commit history
+git log
+
+# inspect a specific object
+git cat-file -p <object-hash>
+\end{lstlisting}
+
+These commands allow inspection of the internal objects stored by Git.
+
+\subsection{Basic Git Workflow Overview}
+
+Git organizes development work through a structured workflow involving three main areas:
+
+\begin{itemize}
+\item \textbf{Working Directory}
+\item \textbf{Staging Area}
+\item \textbf{Repository History}
+\end{itemize}
+
+The typical development cycle follows a sequence of steps.
+
+\textbf{1. Modify files}
+
+Developers edit project files inside the working directory.
+
+\textbf{2. Stage changes}
+
+Selected changes are added to the staging area using the \texttt{git add} command.
+
+\textbf{3. Create a commit}
+
+The staged changes are recorded permanently in the repository history using \texttt{git commit}.
+
+\textbf{4. Synchronize with remote repositories}
+
+Changes can be shared with others by pushing commits to a remote repository.
+
+\begin{lstlisting}[language=bash]
+# check repository status
+git status
+
+# stage changes
+git add file.txt
+
+# record changes
+git commit -m "Update file"
+
+# upload commits to remote repository
+git push
+\end{lstlisting}
+
+This workflow provides a controlled method for tracking modifications, organizing development work, and maintaining a complete history of a project.

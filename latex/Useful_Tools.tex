@@ -1,0 +1,282 @@
+\chapter{Useful Git Tools and Features}
+
+Git provides additional tools and features that improve repository management,
+automation, and usability. These tools help organize project releases, simplify
+frequently used commands, and provide visual interfaces for interacting with
+repositories.
+
+\section{Tags and Releases}
+
+Tags are references that point to specific commits. They are commonly used to
+mark important points in a repository's history, such as software releases.
+
+Unlike branches, tags do not change after they are created. They serve as
+permanent labels for commits.
+
+Tags are often used to mark version numbers of a project.
+
+\subsection*{Creating a Tag}
+
+A simple tag can be created using the following command:
+
+\begin{lstlisting}[language=bash]
+git tag v1.0
+\end{lstlisting}
+
+This creates a tag named \texttt{v1.0} that references the current commit.
+
+\subsection*{Annotated Tags}
+
+Annotated tags contain additional metadata such as the author's name, date,
+and a descriptive message.
+
+\begin{lstlisting}[language=bash]
+git tag -a v1.0 -m "Version 1.0 release"
+\end{lstlisting}
+
+Annotated tags are generally recommended for marking official releases.
+
+\subsection*{Listing Tags}
+
+\begin{lstlisting}[language=bash]
+git tag
+\end{lstlisting}
+
+This command displays all tags in the repository.
+
+\subsection*{Pushing Tags to a Remote Repository}
+
+Tags are not automatically shared with remote repositories. They must be pushed
+explicitly.
+
+\begin{lstlisting}[language=bash]
+git push origin v1.0
+\end{lstlisting}
+
+To push all tags:
+
+\begin{lstlisting}[language=bash]
+git push --tags
+\end{lstlisting}
+
+Tags provide a convenient way to reference stable versions of a project.
+
+\section{Git Aliases}
+
+Git allows developers to define command shortcuts known as aliases. Aliases
+simplify frequently used commands and improve efficiency when working in the
+terminal.
+
+Aliases are configured using the \texttt{git config} command.
+
+\subsection*{Creating an Alias}
+
+\begin{lstlisting}[language=bash]
+git config --global alias.st status
+\end{lstlisting}
+
+After defining this alias, the command
+
+\begin{lstlisting}[language=bash]
+git st
+\end{lstlisting}
+
+will behave the same as
+
+\begin{lstlisting}[language=bash]
+git status
+\end{lstlisting}
+
+\subsection*{Example Aliases}
+
+Commonly used aliases include:
+
+\begin{lstlisting}[language=bash]
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.cm commit
+git config --global alias.lg "log --oneline --graph"
+\end{lstlisting}
+
+Aliases allow developers to customize their workflow and reduce repetitive
+typing.
+
+We can see the available aliases with
+\begin{lstlisting}
+git config --global --list
+\end{lstlisting}
+\section{Helpful GUI Tools}
+
+Although Git is commonly used through the command line, several graphical user
+interfaces (GUIs) provide visual tools for managing repositories.
+
+GUI tools can simplify operations such as viewing commit history, resolving
+merge conflicts, and managing branches.
+
+Common Git GUI tools include:
+
+\begin{itemize}
+\item \textbf{GitHub Desktop}
+\item \textbf{GitKraken}
+\item \textbf{Sourcetree}
+\item \textbf{Git GUI} (included with Git installations)
+\end{itemize}
+
+These applications provide graphical interfaces for common Git operations,
+making them useful for beginners or for developers who prefer visual workflows.
+
+However, understanding the command-line interface remains important because it
+provides full access to all Git features.
+
+\section{Git Worktree}
+
+The \texttt{git worktree} command allows multiple working directories
+to be associated with a single repository. Each worktree can checkout
+a different branch, enabling work on multiple branches simultaneously.
+
+Unlike cloning the repository multiple times, worktrees share the same
+Git history and object database, making them efficient in terms of
+storage and performance.
+
+To create a new worktree for a branch:
+
+\begin{lstlisting}[language=bash]
+git worktree add <path> <branch>
+\end{lstlisting}
+
+Example:
+
+\begin{lstlisting}[language=bash]
+git worktree add ../feature-login feature-login
+\end{lstlisting}
+
+This creates a new directory containing the \texttt{feature-login}
+branch, while the original repository can remain on another branch.
+
+\subsection*{When to Use}
+
+Git worktrees are useful in several scenarios:
+
+\begin{itemize}
+\item Working on multiple features simultaneously
+\item Handling urgent bug fixes without disrupting ongoing work
+\item Running tests on different branches in parallel
+\item Performing code reviews while continuing development
+\end{itemize}
+
+\subsection*{When to Reconsider}
+
+Worktrees may be less suitable in certain situations:
+
+\begin{itemize}
+\item Disk space is limited
+\item Projects have frequent updates and complex merge requirements
+\end{itemize}
+
+\subsection*{Best Practices}
+
+When using Git worktrees, consider the following guidelines:
+
+\begin{enumerate}
+\item Use clear naming conventions for worktree directories
+\item Regularly prune unused worktrees to keep the workspace clean
+\item Be mindful of disk space, especially in large repositories
+\item Prefer worktrees for short-lived parallel tasks
+\end{enumerate}
+
+Unused worktrees can be removed using:
+
+\begin{lstlisting}[language=bash]
+git worktree remove <path>
+\end{lstlisting}
+
+Git can also clean stale worktree references:
+
+\begin{lstlisting}[language=bash]
+git worktree prune
+\end{lstlisting}
+
+\section{Git Submodules}
+
+A \texttt{submodule} allows one Git repository to include another
+repository as a subdirectory. This is useful when a project depends on
+external libraries or components that are developed independently.
+
+Instead of copying the code directly into the repository, Git records
+a reference to a specific commit of the external repository.
+
+To add a submodule:
+
+\begin{lstlisting}[language=bash]
+git submodule add https://github.com/example/data-validator.git libs/validator
+\end{lstlisting}
+
+This command clones the external repository into the specified directory
+and records it in the \texttt{.gitmodules} file.
+
+
+\subsection*{Checking Submodule Status}
+
+The current state of all submodules can be viewed with:
+
+\begin{lstlisting}[language=bash]
+git submodule status
+\end{lstlisting}
+
+This shows the commit currently checked out for each submodule.
+
+
+\subsection*{Initializing and Updating Submodules}
+
+After cloning a repository that contains submodules, they must be
+initialized and fetched separately.
+
+\begin{lstlisting}[language=bash]
+git submodule update --init
+\end{lstlisting}
+
+To initialize and update a specific submodule:
+
+\begin{lstlisting}[language=bash]
+git submodule update --init <path_to_submodule>
+\end{lstlisting}
+
+To update submodules to the latest commit from their configured remote:
+
+\begin{lstlisting}[language=bash]
+git submodule update --init --remote
+\end{lstlisting}
+
+
+\subsection*{Removing a Submodule}
+
+To remove a submodule from a repository:
+
+\begin{lstlisting}[language=bash]
+git submodule deinit <submodule_name>
+\end{lstlisting}
+
+Then remove the directory from the repository:
+
+\begin{lstlisting}[language=bash]
+git rm <path>
+\end{lstlisting}
+
+This removes the submodule reference from the repository.
+
+
+\subsection*{Extracting or Cleaning Submodule History}
+
+Sometimes a directory must be removed from the repository history or
+extracted when reorganizing projects. The \texttt{git filter-repo} tool
+can rewrite repository history to remove a path.
+
+\begin{lstlisting}[language=bash]
+git filter-repo --path <extract_path> --invert-paths
+\end{lstlisting}
+
+The option \texttt{--path} selects the directory or file, while
+\texttt{--invert-paths} removes it from the entire commit history.
+
+Because this operation rewrites repository history, it should be used
+with caution, particularly in shared repositories.

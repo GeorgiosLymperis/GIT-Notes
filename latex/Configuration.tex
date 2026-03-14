@@ -1,0 +1,90 @@
+\chapter{Configuring Git}
+After installing Git, several configuration settings must be defined. These settings identify the author of commits and control various behaviors of Git.
+
+Git stores configuration settings at three different levels:
+
+\begin{itemize}
+\item \textbf{System level} – applies to all users on the system.
+\item \textbf{Global level} – applies to the current user.
+\item \textbf{Local level} – applies only to a specific repository.
+\end{itemize}
+
+Most personal configuration is stored at the \textbf{global level}.
+
+\section{Setting Up}
+
+\textbf{Set Your Username}
+
+Git records the author's name in every commit. This value should match the name used in collaborative repositories.
+
+\begin{lstlisting}[language=bash]
+git config --global user.name "Your Name"
+\end{lstlisting}
+
+\textbf{Set Your Email}
+
+The email address is also stored in commit metadata and helps identify contributors.
+
+\begin{lstlisting}[language=bash]
+git config --global user.email "youremail@example.com"
+\end{lstlisting}
+
+\textbf{Verify Configuration}
+
+You can view the current Git configuration using the following command.
+
+\begin{lstlisting}[language=bash]
+git config --list
+\end{lstlisting}
+
+This command displays all active configuration settings, including user identity, editor preferences, and other options.
+
+In addition to setting the username and email, several global configuration options improve usability and standardize repository behavior. These settings apply to all repositories for the current user.
+
+\textbf{Set the Default Text Editor}
+
+Git uses a text editor when writing commit messages or performing interactive operations. The editor can be configured globally.
+
+\begin{lstlisting}[language=bash]
+git config --global core.editor "nano"
+\end{lstlisting}
+
+Common alternatives include \texttt{vim}, \texttt{code --wait} (for Visual Studio Code), or \texttt{emacs}.
+
+\textbf{Set the Default Branch Name}
+
+Modern Git repositories typically use \texttt{main} as the default branch name.
+
+\begin{lstlisting}[language=bash]
+git config --global init.defaultBranch main
+\end{lstlisting}
+
+This ensures that new repositories created with \texttt{git init} will use \texttt{main} instead of older defaults.
+
+\textbf{Enable Colored Output}
+
+Colored terminal output improves readability when viewing status or logs.
+
+\begin{lstlisting}[language=bash]
+git config --global color.ui auto
+\end{lstlisting}
+
+\textbf{Enable Credential Caching}
+
+Git can store authentication credentials temporarily to avoid repeated login prompts.
+
+\begin{lstlisting}[language=bash]
+git config --global credential.helper cache
+\end{lstlisting}
+
+On some systems, other helpers such as \texttt{store} or platform-specific credential managers may be used.
+
+\textbf{View a Specific Configuration Setting}
+
+You can inspect a single configuration value using the following command.
+
+\begin{lstlisting}[language=bash]
+git config user.name
+\end{lstlisting}
+
+These global settings help standardize the development environment and make daily Git usage more efficient.

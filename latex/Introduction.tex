@@ -1,0 +1,45 @@
+\chapter{Introduction}
+\section{What Git Is}
+
+Git is a \textbf{distributed version control system (DVCS)} designed to track changes in files over time. It allows developers to record modifications to a project, revert to previous states, and collaborate with others without overwriting each other's work.
+
+Unlike centralized version control systems, Git does not rely on a single central server containing the full project history. Instead, every user has a complete copy of the repository, including its entire commit history. This architecture provides greater reliability, flexibility, and performance.
+
+At its core, Git records changes through a sequence of \textbf{commits}. A commit represents a snapshot of the project at a specific moment in time. Each commit contains metadata such as the author, timestamp, and a message describing the change.
+
+Git also introduces the concept of \textbf{branches}. Branches allow developers to work on different features or experiments independently without affecting the main codebase. Changes from different branches can later be combined through merging.
+
+Some fundamental properties of Git include:
+
+\begin{itemize}
+\item \textbf{Distributed architecture} – every user has a full copy of the repository.
+\item \textbf{Snapshot-based history} – commits represent snapshots rather than file differences.
+\item \textbf{Fast operations} – most actions occur locally.
+\item \textbf{Powerful branching model} – lightweight branches support parallel development.
+\end{itemize}
+
+A typical Git workflow begins by creating or cloning a repository, modifying files, staging those changes, and recording them in a commit.
+
+\subsection*{Example: Creating a Git Repository}
+
+The following terminal commands create a new Git repository and record the first commit.
+
+\begin{lstlisting}[language=bash]
+# create a project folder
+mkdir my-project
+cd my-project
+
+# initialize a Git repository
+git init
+
+# create a file
+echo "Hello Git" > README.md
+
+# stage the file
+git add README.md
+
+# create the first commit
+git commit -m "Initial commit"
+\end{lstlisting}
+
+After these steps, the directory becomes a Git repository and the project history begins with the first commit.

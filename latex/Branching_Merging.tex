@@ -1,0 +1,363 @@
+\chapter{Branching and Merging}
+
+Branching is one of Git's most powerful features. It allows developers to work
+on different tasks independently without affecting the main project history.
+Branches enable parallel development, experimentation, and safer collaboration.
+
+\section{What Branches Are}
+
+A \textbf{branch} is a pointer to a commit in the repository history. When new
+commits are created, the branch pointer moves forward to reference the most
+recent commit.
+
+The main branch of a repository is typically called \texttt{main}. Development
+often occurs in separate branches, which are later merged into the main branch.
+
+Branches allow developers to:
+
+\begin{itemize}
+\item develop new features
+\item fix bugs
+\item experiment with new ideas
+\item isolate changes from the main codebase
+\end{itemize}
+
+Each branch represents an independent line of development, but all branches
+share the same underlying commit history.
+
+\section{Creating and Switching Branches}
+
+Git provides commands for creating new branches and switching between them.
+
+\subsection*{Creating a Branch}
+
+A new branch can be created using the \texttt{git branch} command.
+
+\begin{lstlisting}[language=bash]
+git branch feature-login
+\end{lstlisting}
+
+This command creates a new branch called \texttt{feature-login}. However, it
+does not automatically switch to that branch.
+
+\subsection*{Listing Branches}
+
+To view all branches in the repository:
+
+\begin{lstlisting}[language=bash]
+git branch
+\end{lstlisting}
+
+The current branch is indicated with an asterisk (*).
+
+\subsection*{Switching Branches}
+
+Git allows switching between branches using either \texttt{git checkout} or the
+newer command \texttt{git switch}.
+
+\begin{lstlisting}[language=bash]
+git checkout feature-login
+\end{lstlisting}
+
+or
+
+\begin{lstlisting}[language=bash]
+git switch feature-login
+\end{lstlisting}
+
+These commands update the working directory to match the state of the selected
+branch.
+
+\subsection*{Creating and Switching in One Command}
+
+A branch can also be created and switched to immediately.
+
+\begin{lstlisting}[language=bash]
+git switch -c feature-login
+\end{lstlisting}
+or
+\begin{lstlisting}
+git checkout -b feature-login
+\end{lstlisting}
+
+This is commonly used when starting work on a new feature.
+
+\section{Merging Branches}
+
+Once work on a branch is complete, its changes can be integrated into another
+branch using the \texttt{git merge} command.
+
+Merging combines the histories of two branches and creates a new commit that
+includes the changes from both branches.
+
+First, switch to the branch that will receive the changes (usually
+\texttt{main}).
+
+\begin{lstlisting}[language=bash]
+git switch main
+\end{lstlisting}
+
+Then merge the feature branch.
+
+\begin{lstlisting}[language=bash]
+git merge feature-login
+\end{lstlisting}
+
+If the histories of the branches do not conflict, Git performs the merge
+automatically and creates a new commit.
+
+In general
+\begin{lstlisting}
+git merge source destination
+\end{lstlisting}
+
+\subsection{Fast-Forward Merge}
+
+A fast-forward merge occurs when the target branch has no new commits
+since the source branch was created. In this case, Git simply moves the
+branch pointer forward to the latest commit. Ideal for short-lived branches with simple changes.
+
+Do not use it if:
+\begin{itemize}
+    \item Need to preserve branch history
+    \item Complex feature development in long-lived branches
+    \item Merge conflict between branches - fast forward fails.
+\end{itemize}
+
+\begin{lstlisting}[language=bash]
+git switch main
+git merge feature-login
+\end{lstlisting}
+
+If fast-forward is possible, Git updates the \texttt{main} branch to point
+to the latest commit in \texttt{feature-login}.
+
+To prevent fast-forward merges and always create a merge commit:
+
+\begin{lstlisting}[language=bash]
+git merge --no-ff feature-login
+\end{lstlisting}
+
+To force fast forward
+
+\begin{lstlisting}[language=bash]
+git merge --ff-only feature-login
+\end{lstlisting}
+
+\subsection{Recursive Merge}
+
+When both branches have diverged, Git performs a three-way merge using
+the \textit{recursive} strategy (the default strategy for two branches).
+
+Git compares:
+\begin{itemize}
+\item the common ancestor commit
+\item the latest commit of the current branch
+\item the latest commit of the branch being merged
+\end{itemize}
+
+Using these three points, Git determines the combined changes and creates
+a new merge commit.
+
+\begin{lstlisting}[language=bash]
+git merge feature-login
+\end{lstlisting}
+
+If conflicting changes exist in the same part of a file, Git reports a
+\textit{merge conflict} that must be resolved manually.
+
+
+\subsection{Squash Merge}
+
+A squash merge combines all commits from a branch into a single commit
+before adding them to the target branch.
+
+This keeps the commit history clean by avoiding multiple small commits
+from a feature branch.
+
+\begin{lstlisting}[language=bash]
+git switch main
+git merge --squash feature-login
+git commit
+\end{lstlisting}
+
+The changes are applied to the working directory, and a new commit must
+be created manually.
+
+
+\subsection{Octopus Merge}
+
+An octopus merge allows multiple branches to be merged simultaneously.
+
+This strategy is typically used when merging several independent
+feature branches that do not conflict.
+
+\begin{lstlisting}[language=bash]
+git merge -s octopus feature-a feature-b feature-c
+\end{lstlisting}
+
+If conflicts occur, Git will abort the octopus merge.
+
+\subsection{Rebase}
+
+of another branch, creating a linear history.
+
+Instead of creating a merge commit, Git replays the commits from the
+feature branch onto the latest commit of the target branch.
+
+\begin{lstlisting}[language=bash]
+git switch feature-login
+git rebase main
+\end{lstlisting}
+
+After rebasing, the feature branch can be merged with a fast-forward:
+
+\begin{lstlisting}[language=bash]
+git switch main
+git merge feature-login
+\end{lstlisting}
+
+Rebasing produces a cleaner history but should be avoided on branches
+that are shared with others because it rewrites commit history.
+
+\subsection{Cherry-Picking Commits}
+
+The \texttt{git cherry-pick} command applies a specific commit from one
+branch onto another branch. Instead of merging the entire branch history,
+only the selected commit is copied.
+
+This is useful when a particular fix or feature commit needs to be applied
+to another branch.
+
+\begin{lstlisting}[language=bash]
+git switch main
+git cherry-pick <commit-hash>
+\end{lstlisting}
+
+Git creates a new commit on the current branch containing the same
+changes as the selected commit.
+
+Multiple commits can also be cherry-picked:
+
+\begin{lstlisting}[language=bash]
+git cherry-pick <commit1> <commit2>
+\end{lstlisting}
+
+
+\subsection{Finding Bugs with Git Bisect}
+
+The \texttt{git bisect} command helps locate the commit that introduced
+a bug by performing a binary search through the commit history.
+
+First mark the current commit as bad and a known working commit as good.
+
+\begin{lstlisting}[language=bash]
+git bisect start
+git bisect bad
+git bisect good <commit-hash>
+\end{lstlisting}
+
+Git then checks out a commit halfway between the two. After testing it,
+mark the result:
+
+\begin{lstlisting}[language=bash]
+git bisect good
+git bisect bad
+\end{lstlisting}
+
+This process continues until Git identifies the exact commit that
+introduced the bug.
+
+To exit the bisect session:
+
+\begin{lstlisting}[language=bash]
+git bisect reset
+\end{lstlisting}
+
+
+\subsection{Rewriting History with Git Filter-Repo}
+
+\texttt{git filter-repo} is a tool used to rewrite repository history.
+It can remove files, modify commits, or clean sensitive data from the
+entire commit history.
+
+This tool is commonly used to remove secrets or large files that were
+accidentally committed.
+
+Example: remove a file from all commits.
+
+\begin{lstlisting}[language=bash]
+git filter-repo --path secrets.txt --invert-paths
+\end{lstlisting}
+
+The option \texttt{--path secrets.txt} selects the file, and
+\texttt{--invert-paths} removes it from the repository history.
+
+Because this operation rewrites history, it should only be used with
+great care, especially in shared repositories.
+
+
+\subsection{Git Reflog}
+
+The \texttt{git reflog} command records updates to branch references
+and allows recovery of commits that are no longer reachable.
+
+Even if commits are removed through rebasing, resetting, or deleting
+branches, they can often still be found using the reflog.
+
+\begin{lstlisting}[language=bash]
+git reflog
+\end{lstlisting}
+
+The output lists recent HEAD movements:
+
+\begin{lstlisting}
+a1b2c3d HEAD@{0}: commit: Fix login bug
+9f8e7d6 HEAD@{1}: checkout: moving from main to feature
+\end{lstlisting}
+
+A previous state can be restored using:
+
+\begin{lstlisting}[language=bash]
+git reset --hard HEAD@{1}
+\end{lstlisting}
+
+The reflog is local to the repository and is not shared with remote
+repositories.
+\section{Resolving Merge Conflicts}
+
+A \textbf{merge conflict} occurs when Git cannot automatically reconcile
+changes made in different branches. This typically happens when the same
+portion of a file has been modified in multiple branches.
+
+When a conflict occurs, Git marks the affected files and pauses the merge
+process.
+
+Example conflict markers in a file:
+
+\begin{lstlisting}
+<<<<<<< HEAD
+Current branch changes
+=======
+Incoming branch changes
+>>>>>>> feature-login
+\end{lstlisting}
+
+To resolve the conflict:
+
+\begin{enumerate}
+\item Open the affected file.
+\item Decide which changes should be kept.
+\item Remove the conflict markers.
+\item Save the corrected file.
+\end{enumerate}
+
+After resolving the conflict, stage the file and complete the merge.
+
+\begin{lstlisting}[language=bash]
+git add file.txt
+git commit
+\end{lstlisting}
+
+The commit finalizes the merge and records the resolved version of the file in
+the repository history.

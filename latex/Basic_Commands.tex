@@ -1,0 +1,234 @@
+\chapter{Basic Git Commands}
+
+This chapter introduces the core commands used in everyday Git workflows.
+These commands allow developers to inspect repository status, stage changes,
+create commits, and manage project history.
+
+\section{Checking Repository Status}
+
+The \texttt{git status} command displays the current state of the working
+directory and staging area. It shows which files have been modified, which
+files are staged for commit, and which files are not tracked by Git.
+
+This command is frequently used to understand what changes have occurred
+since the last commit.
+
+\begin{lstlisting}[language=bash]
+git status
+\end{lstlisting}
+
+Typical information displayed by \texttt{git status} includes:
+
+\begin{itemize}
+\item Files that have been modified
+\item Files staged for commit
+\item Untracked files
+\item Current branch information
+\end{itemize}
+
+Example output might indicate that a file has been modified but not yet
+staged for commit.
+
+\begin{lstlisting}[language=bash]
+On branch main
+Changes not staged for commit:
+  modified: file.txt
+\end{lstlisting}
+
+This means the file has been edited but has not yet been added to the
+staging area.
+
+\section{Adding Files to the Staging Area}
+
+Before creating a commit, changes must be added to the staging area.
+This is done using the \texttt{git add} command.
+
+The staging area allows developers to select exactly which modifications
+should be included in the next commit.
+
+\subsection*{Add a Single File}
+
+\begin{lstlisting}[language=bash]
+git add file.txt
+\end{lstlisting}
+
+\subsection*{Add Multiple Files}
+
+\begin{lstlisting}[language=bash]
+git add file1.txt file2.txt
+\end{lstlisting}
+
+\subsection*{Add All Modified Files}
+
+\begin{lstlisting}[language=bash]
+git add .
+\end{lstlisting}
+
+After running \texttt{git add}, the selected changes move from the working
+directory into the staging area and become ready to be committed.
+
+\section{Creating Commits}
+
+A commit records the staged changes in the repository history.
+Each commit represents a snapshot of the project at a specific point in time.
+
+The \texttt{git commit} command is used to create commits.
+
+\begin{lstlisting}[language=bash]
+git commit -m "Add new feature"
+\end{lstlisting}
+
+The \texttt{-m} option allows the commit message to be written directly
+in the command line.
+
+Commit messages should describe the purpose of the change clearly.
+Good commit messages improve project documentation and collaboration.
+
+A commit stores the following information:
+
+\begin{itemize}
+\item The snapshot of staged files
+\item The author of the change
+\item The timestamp of the commit
+\item The commit message
+\end{itemize}
+
+\section{Viewing Commit History}
+
+Git maintains a complete history of all commits in the repository.
+This history can be inspected using the \texttt{git log} command.
+
+\begin{lstlisting}[language=bash]
+git log
+\end{lstlisting}
+
+The command displays information for each commit including:
+
+\begin{itemize}
+\item Commit hash
+\item Author name
+\item Date
+\item Commit message
+\end{itemize}
+
+Example output:
+
+\begin{lstlisting}[language=bash]
+commit a34f21b9
+Author: Georgios Lymperis
+Date:   Mar 10 2026
+
+    Initial commit
+\end{lstlisting}
+
+Several options can modify how the log is displayed. We can restrict for n last commits for a filename
+\begin{lstlisting}
+git log -n <filename>
+\end{lstlisting}
+
+or by date
+
+\begin{lstlisting}
+git log --since='Month Day Year' --until='Month Day Year'
+\end{lstlisting}
+\subsection*{Compact Log}
+
+\begin{lstlisting}[language=bash]
+git log --oneline
+\end{lstlisting}
+
+\subsection*{Graph View of Branch History}
+
+\begin{lstlisting}[language=bash]
+git log --graph --oneline
+\end{lstlisting}
+
+\subsection*{Git show}
+ Show what changed in the second most recent commit
+\begin{lstlisting}
+git show HEAD~1
+\end{lstlisting}
+
+\subsection*{Git annotate}
+Changes per document by line
+\begin{lstlisting}
+git annotate file
+\end{lstlisting}
+
+These options make it easier to visualize the development history.
+\section{Comparing Files}
+If we want to compare an unstaged file with the last commit
+\begin{lstlisting}
+git diff filename
+\end{lstlisting}
+and if we want to compare a staged file with the last commit
+\begin{lstlisting}
+git diff -r HEAD filename
+\end{lstlisting}
+Use a tilde $\sim$ to pick a specific commit to compare versions
+\begin{enumerate}
+    \item HEAD$\sim$1 = the second most recent commit
+    \item HEAD$\sim$2 = the commit before that.
+\end{enumerate}
+If we want to compare multiple staged files with the last commit
+\begin{lstlisting}
+git diff -r HEAD
+\end{lstlisting}
+We can compare the changes between two commits
+\begin{lstlisting}
+git diff hash1 hash2
+\end{lstlisting}
+or
+\begin{lstlisting}
+git diff HEAD~3 HEAD~2
+\end{lstlisting}
+\section{Ignoring Files}
+
+Some files should not be tracked by Git. Examples include compiled files,
+temporary files, and environment-specific configuration files.
+
+Git allows these files to be excluded using a special file called
+\texttt{.gitignore}.
+
+A \texttt{.gitignore} file contains patterns that specify which files or
+directories Git should ignore.
+
+Example \texttt{.gitignore} file:
+
+\begin{lstlisting}
+# compiled files
+*.class
+*.o
+
+# temporary files
+*.tmp
+
+# log files
+*.log
+
+# dependency directories
+node_modules/
+\end{lstlisting}
+
+After defining rules in \texttt{.gitignore}, Git will not track matching
+files.
+
+If a file is already being tracked, it must first be removed from the
+repository before the ignore rule takes effect.
+
+\begin{lstlisting}[language=bash]
+git rm --cached file.log
+\end{lstlisting}
+
+Using \texttt{.gitignore} keeps repositories clean by excluding files that
+do not belong in version control.
+
+\section{Cleaning Repository}
+To see what files are not being tracked
+\begin{lstlisting}
+git clean -n
+\end{lstlisting}
+To delete those files
+\begin{lstlisting}
+git clean -f
+\end{lstlisting}

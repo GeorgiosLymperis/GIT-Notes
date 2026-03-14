@@ -1,0 +1,89 @@
+\chapter{Quick Command Reference}
+
+This section provides a concise reference for commonly used Git commands.
+The commands are grouped according to typical tasks performed during
+development.
+
+\section{Repository Setup}
+
+These commands are used when creating a new repository or obtaining an
+existing project.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Command} & \textbf{Description} \\
+\midrule
+git init & Initialize a new Git repository \\
+git clone url & Clone an existing remote repository \\
+git config --global user.name "Name" & Set global username \\
+git config --global user.email "email" & Set global email address \\
+git remote -v & View configured remote repositories \\
+git remote add origin url & Add a remote repository \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Daily Workflow}
+
+These commands represent the most common Git operations used during
+everyday development.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Command} & \textbf{Description} \\
+\midrule
+git status & Show repository status \\
+git show commit-hash & Show a particular commit\\
+git add  file & Stage a file for commit \\
+git add . & Stage all modified files \\
+git commit -m "message" & Record staged changes \\
+git log & View commit history \\
+git pull & Download and merge remote changes \\
+git push & Upload local commits to remote repository \\
+git annotate filename & Show line-by-line changes and associated metadata\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Branch Management}
+
+These commands are used to create, switch, and manage branches.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Command} & \textbf{Description} \\
+\midrule
+git branch & List branches \\
+git branch  name & Create a new branch \\
+git switch  branch & Switch to another branch \\
+git switch -c  branch & Create and switch to a branch \\
+git merge  branch & Merge a branch into the current branch \\
+git branch -m oldName newName & Rename the branch\\
+git branch -d  branch & Delete a branch \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Undo Commands}
+
+These commands help correct mistakes or undo changes.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Command} & \textbf{Description} \\
+\midrule
+git commit --amend & Modify the most recent commit \\
+git reset  file & Unstage a file \\
+git revert  commit & Undo a commit with a new commit \\
+git stash & Temporarily save uncommitted changes \\
+git stash pop & Reapply and remove the latest stash \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This quick reference provides a summary of the most important Git
+commands used in typical development workflows.
